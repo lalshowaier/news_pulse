@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Pulse Dashboard</title>
+    <meta http-equiv="refresh" content="5">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 30px;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .bar-bg {
+            background: #e5e7eb;
+            border-radius: 8px;
+            margin: 8px 0 15px;
+            overflow: hidden;
+        }
+
+        .bar {
+            background: #4f46e5;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            min-width: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>News Pulse — Live Dashboard</h1>
+
+    <div class="subtitle">
+        RSS ingestion → Spark Structured Streaming → memory sinks → HTML dashboard
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Headline Count by Source</h2>
+            
+        <strong>Al Jazeera: 65</strong>
+        <div class="bar-bg">
+            <div class="bar" style="width: 100%;">65</div>
+        </div>
+        
+        <strong>BBC World: 61</strong>
+        <div class="bar-bg">
+            <div class="bar" style="width: 93%;">61</div>
+        </div>
+        
+        <strong>CNN World: 60</strong>
+        <div class="bar-bg">
+            <div class="bar" style="width: 92%;">60</div>
+        </div>
+        
+        <strong>NPR: 40</strong>
+        <div class="bar-bg">
+            <div class="bar" style="width: 61%;">40</div>
+        </div>
+        
+        </div>
+
+        <div class="card">
+            <h2>Headline Volume by 1-Hour Window</h2>
+            <table>
+                <tr>
+                    <th>Hour Start</th>
+                    <th>Count</th>
+                </tr>
+                
+        <tr>
+            <td>2026-05-11 10:00:00</td>
+            <td>171</td>
+        </tr>
+        
+        <tr>
+            <td>2026-05-11 11:00:00</td>
+            <td>55</td>
+        </tr>
+        
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Top 10 Keywords</h2>
+            <table>
+                <tr>
+                    <th>Keyword</th>
+                    <th>Count</th>
+                </tr>
+                
+        <tr>
+            <td>iran</td>
+            <td>39</td>
+        </tr>
+        
+        <tr>
+            <td>trump</td>
+            <td>21</td>
+        </tr>
+        
+        <tr>
+            <td>hantavirus</td>
+            <td>16</td>
+        </tr>
+        
+        <tr>
+            <td>calls</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>bank</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>real</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>response</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>proposal</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>here</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>ceasefire</td>
+            <td>12</td>
+        </tr>
+        
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>LLM-Style Thematic Summary</h2>
+            <p>The current news pulse is focused on iran, trump, hantavirus, here, bank, response, calls, real. The strongest storylines appear to involve global politics, conflict, public policy, and major international developments. As new RSS headlines arrive, the dominant themes may change.</p>
+        </div>
+
+        <div class="card full">
+            <h2>Reflection</h2>
+            <p>If the input grew 1000×, the first step likely to break would be the streaming state for aggregations, especially the windowed counts and top-word counts, because Spark must keep more intermediate state in memory. The dashboard would also slow down if it keeps converting large Spark tables to Pandas. To fix this, I would use stronger watermarking, tune partitions, checkpointing, and write the streaming output to a scalable sink instead of only memory. I would also pre-aggregate results before sending them to Streamlit.
+</p>
+        </div>
+
+    </div>
+
+    <p class="subtitle">Last updated: 11:13:58</p>
+</body>
+</html>
